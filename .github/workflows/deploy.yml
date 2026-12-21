@@ -1,0 +1,19 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", ".github/**"]
+permissions:
+  contents: read
+jobs:
+  deploy-homolog:
+    runs-on: ubuntu-latest
+    environment: homolog
+    steps:
+      - run: echo "homolog deployment of $GITHUB_SHA (no application is deployed)"
+  deploy-production:
+    needs: deploy-homolog
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "production deployment of $GITHUB_SHA (no application is deployed)"
